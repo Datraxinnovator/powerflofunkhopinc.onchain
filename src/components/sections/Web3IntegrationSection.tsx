@@ -70,53 +70,111 @@ export const Web3IntegrationSection: React.FC = () => {
           
           {/* Right side - Visual element */}
           <div className="relative">
-            <div className="relative w-full h-96 rounded-2xl bg-gradient-to-br from-purple-600/20 to-blue-600/20 border border-purple-500/30 overflow-hidden">
-              {/* Crown logo in center */}
+            <div className="relative w-full h-96 rounded-2xl bg-gradient-to-br from-amber-600/20 to-yellow-600/20 border border-amber-500/30 overflow-hidden">
+              {/* Iconic Diamond Crown in center */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-32 h-32 rounded-full bg-gradient-to-r from-purple-500 to-blue-500 flex items-center justify-center animate-pulse-slow">
+                <div className="w-40 h-40 rounded-full bg-gradient-to-r from-amber-500/20 to-yellow-500/20 flex items-center justify-center animate-pulse-slow backdrop-blur-sm border border-amber-400/30">
                   <svg
-                    width="64"
-                    height="64"
-                    viewBox="0 0 32 32"
+                    width="120"
+                    height="120"
+                    viewBox="0 0 40 40"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                   >
                     <defs>
-                      <linearGradient id="crownGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <linearGradient id="iconicGoldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#fbbf24" />
                         <stop offset="50%" stopColor="#f59e0b" />
                         <stop offset="100%" stopColor="#d97706" />
                       </linearGradient>
+                      <radialGradient id="iconicDiamondGradient" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#ffffff" />
+                        <stop offset="30%" stopColor="#f8fafc" />
+                        <stop offset="70%" stopColor="#e2e8f0" />
+                        <stop offset="100%" stopColor="#cbd5e1" />
+                      </radialGradient>
+                      <filter id="iconicGlow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge> 
+                          <feMergeNode in="coloredBlur"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
                     </defs>
                     
-                    {/* Crown base */}
+                    {/* Crown shield base */}
                     <path
-                      d="M4 24h24v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z"
-                      fill="url(#crownGradient2)"
+                      d="M8 32 L32 32 L30 28 L28 24 L26 20 L24 16 L20 8 L16 6 L12 8 L8 16 L10 20 L12 24 L14 28 Z"
+                      fill="url(#iconicGoldGradient)"
+                      stroke="#b45309"
+                      strokeWidth="0.8"
+                      filter="url(#iconicGlow)"
                     />
                     
-                    {/* Crown points */}
+                    {/* Crown points with curves */}
                     <path
-                      d="M6 24l2-8 4 4 4-6 4 6 4-4 2 8H6z"
-                      fill="url(#crownGradient2)"
-                      opacity="0.9"
+                      d="M8 16 L12 8 L16 12 L20 4 L24 12 L28 8 L32 16 L30 20 L26 20 L24 16 L20 18 L16 16 L12 18 L10 20 L8 16 Z"
+                      fill="url(#iconicGoldGradient)"
+                      stroke="#b45309"
+                      strokeWidth="0.5"
+                      filter="url(#iconicGlow)"
                     />
                     
-                    {/* Crown gems */}
-                    <circle cx="16" cy="12" r="1.5" fill="#fbbf24" />
-                    <circle cx="10" cy="16" r="1" fill="#34d399" />
-                    <circle cx="22" cy="16" r="1" fill="#f87171" />
-                    <circle cx="8" cy="20" r="0.8" fill="#60a5fa" />
-                    <circle cx="24" cy="20" r="0.8" fill="#a78bfa" />
+                    {/* Diamond points on crown tips */}
+                    <circle cx="12" cy="8" r="2" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                    <circle cx="20" cy="4" r="2.5" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                    <circle cx="28" cy="8" r="2" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                    
+                    {/* Letter "F" in center with diamonds */}
+                    <g transform="translate(16, 20)">
+                      {/* F letter outline */}
+                      <path
+                        d="M-5 -8 L3 -8 L3 -5 L-2 -5 L-2 -1 L2 -1 L2 2 L-2 2 L-2 8 L-5 8 Z"
+                        fill="url(#iconicGoldGradient)"
+                        stroke="#b45309"
+                        strokeWidth="0.3"
+                        filter="url(#iconicGlow)"
+                      />
+                      
+                      {/* Diamond studs on F */}
+                      <circle cx="-3" cy="-6" r="0.6" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                      <circle cx="-1" cy="-6" r="0.6" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                      <circle cx="1" cy="-6" r="0.6" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                      <circle cx="-3" cy="-3" r="0.6" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                      <circle cx="-1" cy="-3" r="0.6" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                      <circle cx="-3" cy="0" r="0.6" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                      <circle cx="0" cy="0" r="0.6" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                      <circle cx="-3" cy="3" r="0.6" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                      <circle cx="-3" cy="6" r="0.6" fill="url(#iconicDiamondGradient)" filter="url(#iconicGlow)" />
+                    </g>
+                    
+                    {/* Diamond border around crown */}
+                    <circle cx="10" cy="16" r="1" fill="url(#iconicDiamondGradient)" opacity="0.9" filter="url(#iconicGlow)" />
+                    <circle cx="14" cy="18" r="0.8" fill="url(#iconicDiamondGradient)" opacity="0.8" filter="url(#iconicGlow)" />
+                    <circle cx="18" cy="18" r="0.8" fill="url(#iconicDiamondGradient)" opacity="0.8" filter="url(#iconicGlow)" />
+                    <circle cx="22" cy="18" r="0.8" fill="url(#iconicDiamondGradient)" opacity="0.8" filter="url(#iconicGlow)" />
+                    <circle cx="26" cy="18" r="0.8" fill="url(#iconicDiamondGradient)" opacity="0.8" filter="url(#iconicGlow)" />
+                    <circle cx="30" cy="16" r="1" fill="url(#iconicDiamondGradient)" opacity="0.9" filter="url(#iconicGlow)" />
+                    
+                    {/* Sparkle effects */}
+                    <g opacity="0.9">
+                      <path d="M8 12 L10 14 L8 16 L6 14 Z" fill="#ffffff" filter="url(#iconicGlow)" />
+                      <path d="M32 12 L34 14 L32 16 L30 14 Z" fill="#ffffff" filter="url(#iconicGlow)" />
+                      <path d="M20 2 L22 4 L20 6 L18 4 Z" fill="#ffffff" filter="url(#iconicGlow)" />
+                    </g>
                   </svg>
                 </div>
               </div>
               
-              {/* Floating elements */}
-              <div className="absolute top-8 left-8 w-4 h-4 bg-purple-400 rounded-full animate-float" />
-              <div className="absolute top-16 right-12 w-3 h-3 bg-blue-400 rounded-full animate-float animation-delay-200" />
-              <div className="absolute bottom-16 left-12 w-5 h-5 bg-pink-400 rounded-full animate-float animation-delay-400" />
-              <div className="absolute bottom-8 right-8 w-3 h-3 bg-green-400 rounded-full animate-float animation-delay-600" />
+              {/* Floating diamond elements */}
+              <div className="absolute top-8 left-8 w-4 h-4 bg-gradient-to-r from-amber-400 to-yellow-400 rounded-full animate-float opacity-80" />
+              <div className="absolute top-16 right-12 w-3 h-3 bg-gradient-to-r from-white to-gray-200 rounded-full animate-float animation-delay-200 opacity-90" />
+              <div className="absolute bottom-16 left-12 w-5 h-5 bg-gradient-to-r from-yellow-400 to-amber-500 rounded-full animate-float animation-delay-400 opacity-70" />
+              <div className="absolute bottom-8 right-8 w-3 h-3 bg-gradient-to-r from-amber-300 to-yellow-300 rounded-full animate-float animation-delay-600 opacity-80" />
+              
+              {/* Additional sparkle effects */}
+              <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-white rounded-full animate-pulse opacity-60" />
+              <div className="absolute top-3/4 right-1/4 w-2 h-2 bg-white rounded-full animate-pulse animation-delay-400 opacity-60" />
             </div>
           </div>
         </div>
